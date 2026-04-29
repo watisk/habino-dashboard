@@ -17,6 +17,7 @@ interface AuthContextType {
 
 const roleMap: Record<string, Role> = {
   Habino: 'habino_admin',
+  habino: 'habino_admin',
   employee: 'employee',
   HR: 'hr',
   hr: 'hr',
@@ -24,6 +25,7 @@ const roleMap: Record<string, Role> = {
 
 const userDetails: Record<string, Omit<User, 'role'>> = {
   Habino: { username: 'Habino', displayName: 'Admin Habino', email: 'admin@habino.co.th' },
+  habino: { username: 'habino', displayName: 'Admin Habino', email: 'admin@habino.co.th' },
   employee: { username: 'employee', displayName: 'สมชาย รักบ้าน', email: 'somchai@abc.co.th' },
   HR: { username: 'HR', displayName: 'HR Manager', email: 'hr@abc.co.th' },
   hr: { username: 'hr', displayName: 'HR Manager', email: 'hr@abc.co.th' },

@@ -1,4 +1,4 @@
-import { DollarSign, TrendingUp, Clock, CreditCard, Calendar, FileCheck, AlertTriangle } from 'lucide-react'
+import { DollarSign, TrendingUp, Clock, CreditCard, Calendar, FileCheck, AlertTriangle, Banknote, AlertCircle } from 'lucide-react'
 import Header from '../../components/layout/Header'
 import SectionCard from '../../components/ui/SectionCard'
 import ProgressBar from '../../components/ui/ProgressBar'
@@ -72,9 +72,9 @@ export default function EmployeeDashboardPage() {
           </div>
         )}
 
-        {/* KPI grid 2×3 */}
+        {/* KPI grid 3×3 */}
         <div className="grid grid-cols-3 gap-4">
-          {/* Rent paid */}
+          {/* Rent paid + installments paid */}
           <SectionCard>
             <div className="flex items-center gap-2 mb-2">
               <div className="w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center">
@@ -82,7 +82,10 @@ export default function EmployeeDashboardPage() {
               </div>
               <p className="text-xs text-gray-500">{t('rentPaidCumulative')}</p>
             </div>
-            <p className="text-2xl font-bold text-gray-900 mb-2">฿{emp.rentPaid.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-900 mb-1">฿{emp.rentPaid.toLocaleString()}</p>
+            <p className="text-sm text-indigo-600 font-medium mb-2">
+              {emp.installmentsPaid} {t('installmentsPaidCount')} ({t('terms')})
+            </p>
             <ProgressBar value={emp.progressToOwnership} color="bg-indigo-500" height="h-2" showPct={false} />
             <p className="text-xs text-gray-400 mt-1">{emp.progressToOwnership}% {t('progressTitle')}</p>
           </SectionCard>
@@ -147,6 +150,45 @@ export default function EmployeeDashboardPage() {
             </div>
             <p className="text-3xl font-bold text-gray-900 mb-2">{emp.documentCompleteness}%</p>
             <ProgressBar value={emp.documentCompleteness} color="bg-teal-500" height="h-2" showPct={false} />
+          </SectionCard>
+
+          {/* Overdue installments + avg days late */}
+          <SectionCard>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center">
+                <AlertCircle size={16} className="text-red-500" />
+              </div>
+              <p className="text-xs text-gray-500">{t('overdueInstallmentsCount')}</p>
+            </div>
+            <div className="flex items-end gap-3 mb-3">
+              <div>
+                <p className="text-3xl font-bold text-red-500">{emp.installmentsOverdue}</p>
+                <p className="text-xs text-gray-400">{t('terms')}</p>
+              </div>
+              <div className="pb-1 border-l border-gray-200 pl-3">
+                <p className="text-xl font-bold text-orange-500">{emp.avgDaysLate}</p>
+                <p className="text-xs text-gray-400">{t('avgDaysLate')}</p>
+              </div>
+            </div>
+            {emp.installmentsOverdue === 0
+              ? <p className="text-xs text-green-600 font-medium">✓ ไม่มีงวดค้างชำระ</p>
+              : <p className="text-xs text-red-500">เฉลี่ยค้าง {emp.avgDaysLate} {t('days')}/งวด</p>
+            }
+          </SectionCard>
+
+          {/* Estimated loan affordability */}
+          <SectionCard>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
+                <Banknote size={16} className="text-green-600" />
+              </div>
+              <p className="text-xs text-gray-500">{t('estimatedAffordabilityLabel')}</p>
+            </div>
+            <p className="text-2xl font-bold text-green-700 mb-1">
+              ฿{emp.estimatedAffordability.toLocaleString()}
+            </p>
+            <p className="text-xs text-gray-400 mb-2">{t('estimatedAffordabilityDesc')}</p>
+            <ProgressBar value={emp.estimatedAffordability} max={20000} color="bg-green-500" height="h-2" showPct={false} />
           </SectionCard>
         </div>
 

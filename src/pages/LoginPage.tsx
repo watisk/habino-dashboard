@@ -28,7 +28,8 @@ export default function LoginPage() {
     setTimeout(() => {
       const success = login(username.trim())
       if (success) {
-        const role = username === 'Habino' ? 'habino_admin' : (username === 'HR' || username === 'hr') ? 'hr' : 'employee'
+        const u = username.toLowerCase()
+        const role = (u === 'habino') ? 'habino_admin' : (u === 'hr') ? 'hr' : 'employee'
         navigate(roleRedirects[role])
       } else {
         setError(t('loginError'))
@@ -38,19 +39,37 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
+    <div className="min-h-screen relative flex flex-col items-center justify-center overflow-hidden">
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')`,
+        }}
+      />
+      {/* Subtle dark overlay for text readability */}
+      <div className="absolute inset-0 bg-black/30" />
+
+      {/* Thai headline */}
+      <div className="relative z-10 text-center mb-8 px-4">
+        <h1 className="text-4xl font-bold text-white leading-tight drop-shadow-lg">
+          นวัตกรรมคู่คิด
+        </h1>
+        <h1 className="text-4xl font-bold text-white leading-tight drop-shadow-lg">
+          ช่วยคนไทยพิชิตบ้านในฝัน
+        </h1>
+      </div>
+
+      {/* Login card */}
+      <div className="relative z-10 w-full max-w-sm">
+        <div className="bg-white rounded-3xl shadow-2xl px-8 py-8">
           {/* Logo */}
-          <div className="flex flex-col items-center mb-8">
-            <div className="mb-5 flex items-center justify-center">
-              <HabinoLogo height={22} />
-            </div>
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent mb-5" />
-            <p className="text-sm text-gray-400">แพลตฟอร์มสนับสนุนที่อยู่อาศัยพนักงาน</p>
+          <div className="flex flex-col items-center mb-6">
+            <HabinoLogo height={22} />
+            <p className="text-xs text-gray-400 mt-2">แพลตฟอร์มสนับสนุนที่อยู่อาศัยพนักงาน</p>
           </div>
 
-          <h2 className="text-center text-lg font-semibold text-gray-700 mb-6">{t('login')}</h2>
+          <h2 className="text-center text-base font-semibold text-gray-700 mb-5">{t('login')}</h2>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -93,12 +112,11 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-200 disabled:opacity-60 mt-2"
+              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-200 disabled:opacity-60"
             >
               {loading ? '...' : t('loginBtn')}
             </button>
           </form>
-
         </div>
       </div>
     </div>
