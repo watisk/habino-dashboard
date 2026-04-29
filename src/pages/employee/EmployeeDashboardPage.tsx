@@ -84,10 +84,10 @@ export default function EmployeeDashboardPage() {
             </div>
             <p className="text-2xl font-bold text-gray-900 mb-1">฿{emp.rentPaid.toLocaleString()}</p>
             <p className="text-sm text-indigo-600 font-medium mb-2">
-              {emp.installmentsPaid} {t('installmentsPaidCount')} ({t('terms')})
+              {emp.installmentsPaid} {t('terms')}ที่ชำระแล้ว
             </p>
             <ProgressBar value={emp.progressToOwnership} color="bg-indigo-500" height="h-2" showPct={false} />
-            <p className="text-xs text-gray-400 mt-1">{emp.progressToOwnership}% {t('progressTitle')}</p>
+            <p className="text-xs text-gray-400 mt-1">{emp.progressToOwnership} {t('progressTitle')}</p>
           </SectionCard>
 
           {/* Mortgage Readiness donut */}
